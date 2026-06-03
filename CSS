@@ -1,0 +1,282 @@
+/* ==========================================================================
+   1. VARIÁVEIS DE DESIGN (Paleta de Cores Forte & Orgânica)
+   ========================================================================== */
+:root {
+    --primary-dark: #0f3022;    /* Verde floresta denso (autoridade e força) */
+    --primary-main: #1b4332;    /* Verde principal (campo e vegetação) */
+    --accent-green: #40916c;    /* Verde vivo (sustentabilidade e tecnologia) */
+    --earth-brown:  #5c3d2e;    /* Marrom terra (solidez e agricultura) */
+    --accent-ochre: #b87d4b;    /* Ocre/Dourado (colheita e sol) */
+    --light-bg:     #f4f7f5;    /* Fundo suave para não cansar os olhos */
+    --text-dark:    #0b1913;    /* Texto quase preto para alto contraste */
+    --text-light:   #ffffff;    /* Texto claro */
+    --shadow-soft:  0 8px 30px rgba(15, 48, 34, 0.08);
+    --transition-fast: all 0.3s ease;
+}
+
+/* ==========================================================================
+   2. RESET & CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   3. NAVEGAÇÃO / HEADER
+   ========================================================================== */
+.main-header {
+    background-color: var(--primary-dark);
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.brand-logo {
+    color: var(--text-light);
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.brand-logo span {
+    color: var(--accent-green);
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 2rem;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition-fast);
+}
+
+.nav-menu a:hover {
+    color: var(--accent-green);
+    border-bottom: 2px solid var(--accent-green);
+}
+
+/* ==========================================================================
+   4. HERO SECTION (Abertura de Impacto)
+   ========================================================================== */
+.hero-banner {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 1.5rem;
+    color: var(--text-light);
+    /* Camada escura sobre a imagem para destacar o texto */
+    background: linear-gradient(rgba(15, 48, 34, 0.8), rgba(27, 67, 50, 0.85)), 
+                url('https://images.unsplash.com/photo-1625246333195-78d9c38ad451?q=80&w=1920') no-repeat center center/cover;
+}
+
+.hero-banner h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-banner p {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    max-width: 750px;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+}
+
+/* Botão Forte/Pesado */
+.cta-button {
+    background-color: var(--accent-ochre);
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(184, 125, 75, 0.4);
+    transition: var(--transition-fast);
+}
+
+.cta-button:hover {
+    background-color: #a36b3d;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(184, 125, 75, 0.6);
+}
+
+/* ==========================================================================
+   5. SEÇÕES DE CONTEÚDO & GRID
+   ========================================================================== */
+.section-container {
+    max-width: 1200px;
+    margin: 6rem auto;
+    padding: 0 2rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--primary-dark);
+    text-align: center;
+    margin-bottom: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 5px;
+    background-color: var(--accent-green);
+    margin: 0.8rem auto 0;
+    border-radius: 2px;
+}
+
+/* Grid de Sustentabilidade */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+}
+
+.feature-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-soft);
+    border-top: 6px solid var(--primary-main);
+    transition: var(--transition-fast);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(15, 48, 34, 0.15);
+}
+
+.feature-card h3 {
+    color: var(--earth-brown);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.feature-card p {
+    color: #4a5568;
+    font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   6. CONTAINER INTERATIVO (Área JavaScript / Quiz / Formulário)
+   ========================================================================== */
+.interactive-panel {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+    color: var(--text-light);
+    border-radius: 12px;
+    padding: 3.5rem;
+    box-shadow: 0 15px 35px rgba(15, 48, 34, 0.3);
+}
+
+.interactive-panel h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid var(--accent-ochre);
+    padding-left: 1rem;
+}
+
+/* Buttons gerados pelo JS ou no HTML */
+.action-option-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1.2rem;
+    text-align: left;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    transition: var(--transition-fast);
+}
+
+.action-option-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: var(--accent-green);
+    padding-left: 1.5rem; /* Efeito de recuo ao passar o mouse */
+}
+
+/* Classes utilitárias para manipulação via JS */
+.status-success {
+    background-color: var(--accent-green) !important;
+    border-color: transparent !important;
+}
+
+.status-danger {
+    background-color: #9b2226 !important;
+    border-color: transparent !important;
+}
+
+/* ==========================================================================
+   7. RODAPÉ (FOOTER)
+   ========================================================================== */
+.main-footer {
+    background-color: var(--text-dark);
+    color: #a3b18a;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    font-size: 0.95rem;
+    border-top: 4px solid var(--earth-brown);
+}
+
+/* ==========================================================================
+   8. MEDIA QUERIES (Responsividade Extrema)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .nav-menu a {
+        margin: 0 0.8rem;
+        font-size: 0.95rem;
+    }
+
+    .section-container {
+        margin: 4rem auto;
+        padding: 0 1.2rem;
+    }
+
+    .interactive-panel {
+        padding: 2rem 1.5rem;
+    }
+}
